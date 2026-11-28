@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مختبر المتجهات والنقاط</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div>
+    <h1>مختبر المتجهات والنقاط</h1>
+    <p class="sub">Vectors &amp; Points Lab — Cartesian · Cylindrical · Spherical</p>
+  </div>
+  <div class="settings">
+    <div class="seg" id="unitSeg" role="group" aria-label="وحدة الزوايا">
+      <button type="button" data-unit="deg" aria-pressed="true">درجات °</button>
+      <button type="button" data-unit="rad" aria-pressed="false">راديان</button>
+    </div>
+    <label class="dec">الكسور
+      <select id="dec" style="width:68px;min-height:34px;padding:4px 6px">
+        <option>2</option><option>3</option><option selected>4</option><option>6</option>
+      </select>
+    </label>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <div class="tabs"><div class="seg" id="tabSeg" role="tablist">
+    <button type="button" role="tab" data-tab="vec" aria-selected="true">المتجهات Vectors</button>
+    <button type="button" role="tab" data-tab="pt" aria-selected="false">النقاط Points</button>
+  </div></div>
+
+  <div class="layout">
+    <section class="panel" aria-label="المدخلات">
+      <div><h2>العملية</h2><div class="ops" id="ops"></div></div>
+      <div class="group" id="form"></div>
+      <p class="err" id="err" role="alert"></p>
+      <div><h2>القانون المستخدم</h2><div class="formula" id="formula"></div></div>
+    </section>
+
+    <section class="stage">
+      <div class="card" id="plotCard">
+        <div class="plotbar">
+          <h2 style="margin:0">الرسم</h2>
+          <div class="pbtns" style="display:flex;flex-wrap:wrap;gap:8px"><div class="seg" id="autoSeg"><button type="button" id="autoBtn" aria-pressed="true">⟳ دوران تلقائي</button></div>
+          <div class="seg" id="viewSeg" role="group" aria-label="زاوية الرؤية">
+            <button type="button" data-view="3d" aria-pressed="true">3D</button>
+            <button type="button" data-view="xy" aria-pressed="false">XY</button>
+            <button type="button" data-view="xz" aria-pressed="false">XZ</button>
+            <button type="button" data-view="yz" aria-pressed="false">YZ</button>
+          </div></div>
+        </div>
+        <canvas id="cv" role="img" aria-label="رسم ثلاثي الأبعاد للمتجهات والنقاط"></canvas>
+        <div class="legend" id="legend"></div>
+        <p class="tip">اسحب بالماوس أو بإصبعك للتدوير، وعجلة الماوس للتكبير، ونقرتان لإعادة الضبط.</p>
+      </div>
+      <div class="results" id="results"></div>
+    </section>
+  </div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
